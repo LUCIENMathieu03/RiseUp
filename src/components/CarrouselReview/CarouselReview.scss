@@ -1,0 +1,111 @@
+.carousel-review {
+  padding: 80px 0 60px;
+}
+
+.carousel-review--band {
+  background-color: #f3f1eb;
+}
+
+/* ── Header ── */
+.carousel-review__header {
+  max-width: 1280px;
+  margin: 0 auto 48px;
+  padding: 0 80px;
+}
+
+.carousel-review__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Kiona", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c1a156;
+  margin: 0 0 16px;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 36px;
+    height: 1.5px;
+    background-color: #c1a156;
+    flex-shrink: 0;
+  }
+}
+
+.carousel-review__title {
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 40px;
+  color: #115462;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ── Carrousel ── */
+.carousel-review__wrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0px;
+}
+
+.carousel-review__track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: max-content;
+  animation: scrollLeft 40s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.carousel-review__item {
+  flex-shrink: 0;
+  width: 340px;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* ── Tablette ── */
+@media screen and (max-width: 1150px) and (min-width: 769px) {
+  .carousel-review__header {
+    padding: 0 32px;
+  }
+
+  .carousel-review__title {
+    font-size: 32px;
+  }
+
+  .carousel-review__item {
+    width: 300px;
+  }
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 768px) {
+  .carousel-review {
+    padding: 60px 0 40px;
+  }
+
+  .carousel-review__header {
+    padding: 0 24px;
+    margin-bottom: 32px;
+  }
+
+  .carousel-review__title {
+    font-size: 26px;
+  }
+
+  .carousel-review__item {
+    width: 240px;
+  }
+}

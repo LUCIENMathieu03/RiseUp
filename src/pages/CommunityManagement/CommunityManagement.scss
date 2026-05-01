@@ -1,0 +1,51 @@
+@import "../../styles/service-animations";
+
+/* ── Conseil en communication section ── */
+.cm-conseil {
+  background-color: #fafaf8;
+  padding: 100px 0;
+}
+
+.cm-conseil__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.cm-conseil__header {
+  margin-bottom: 48px;
+}
+
+.cm-conseil__title {
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  color: #115462;
+  margin: 0 0 20px;
+}
+
+.cm-conseil__body {
+  max-width: 760px;
+}
+
+/* ── Tablet ── */
+@media screen and (max-width: 1150px) {
+  .cm-conseil__inner {
+    padding: 0 40px;
+  }
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 768px) {
+  .cm-conseil {
+    padding: 64px 0;
+  }
+
+  .cm-conseil__inner {
+    padding: 0 24px;
+  }
+
+  .cm-conseil__title {
+    font-size: 28px;
+  }
+}

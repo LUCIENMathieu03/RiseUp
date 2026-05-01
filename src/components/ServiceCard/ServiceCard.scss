@@ -1,0 +1,259 @@
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 40px 100px 40px 40px;
+  max-width: 1280px;
+  margin: 32px auto;
+  font-family: "Kiona", sans-serif;
+}
+
+/* ── Image ── */
+.service-card__image {
+  flex: 0 0 460px;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  will-change: transform;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+  background-color: #115462;
+
+  opacity: 0;
+  transform: translateX(60px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    mix-blend-mode: luminosity;
+    opacity: 0.55;
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  &:hover img {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+.service-card--reverse {
+  margin-top: 60px;
+  padding: 40px 40px 40px 100px;
+
+  .service-card__image {
+    background-color: #c1a156;
+    transform: translateX(-60px);
+    order: 2;
+  }
+}
+
+.service-card__watermark {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 120px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Content ── */
+.service-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+}
+
+.service-card--reverse .service-card__content {
+  order: 1;
+}
+
+.service-card--visible .service-card__image {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.service-card--visible .service-card__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card__number {
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: #c1a156;
+  margin-bottom: 10px;
+}
+
+.service-card__title {
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 28px;
+  margin: 0 0 16px;
+  color: #115462;
+}
+
+.service-card__text {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #115462;
+}
+
+.service-card__button {
+  width: auto;
+  padding: 12px 32px;
+  background-color: #115462;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  font-family: "ff-cocon-pro", sans-serif;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.service-card--reverse .service-card__button {
+  background-color: #c1a156;
+}
+
+/* ── Tablette ── */
+@media screen and (max-width: 1150px) and (min-width: 769px) {
+  .service-card {
+    padding: 28px 32px;
+    gap: 32px;
+    margin: 24px auto;
+  }
+
+  .service-card__image {
+    flex: 0 0 280px;
+    height: 220px;
+  }
+
+  .service-card__watermark {
+    font-size: 80px;
+  }
+
+  .service-card__content {
+    flex: 1;
+  }
+
+  .service-card__title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .service-card__text {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .service-card__button {
+    font-size: 13px;
+    padding: 10px 24px;
+  }
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 768px) {
+  .service-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 20px;
+    margin: 28px auto;
+    width: 90%;
+  }
+
+  .service-card__image {
+    order: 1;
+    width: 100%;
+    max-width: 360px;
+    height: 220px;
+    flex: none;
+    border-radius: 18px;
+    transform: translateX(0) !important;
+  }
+
+  .service-card__watermark {
+    font-size: 72px;
+  }
+
+  .service-card__content {
+    order: 2;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .service-card__number {
+    width: 100%;
+    text-align: center;
+  }
+
+  .service-card__title {
+    font-size: 22px;
+    margin-bottom: 12px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .service-card__text {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-card__button {
+    width: 100%;
+    font-size: 13px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  .service-card--reverse {
+    margin-top: 0;
+
+    .service-card__image {
+      order: 1;
+      transform: translateX(0) !important;
+    }
+
+    .service-card__content {
+      order: 2;
+    }
+  }
+}

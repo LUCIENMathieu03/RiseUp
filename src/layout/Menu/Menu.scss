@@ -1,0 +1,75 @@
+.menu {
+  font-family: "Kiona", sans-serif;
+  font-size: medium;
+  color: #115462;
+  display: flex;
+
+  & li {
+    display: flex;
+    align-items: center;
+  }
+
+  & li:not(:last-child) {
+    margin-right: 20px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+    transition: border-color 0.2s ease;
+  }
+
+  a:hover {
+    border-bottom: 2px solid #115462;
+  }
+
+  a.active {
+    border-bottom: 2px solid #115462;
+  }
+}
+
+@media screen and (max-width: 1150px) and (min-width: 769px) {
+  .menu {
+    font-size: 12px;
+
+    & li:not(:last-child) {
+      margin-right: 12px;
+    }
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+
+    & li {
+      margin-bottom: 28px;
+    }
+
+    & li:not(:last-child) {
+      margin-right: 0;
+    }
+
+    a {
+      font-size: 20px;
+    }
+  }
+
+  #mobile-menu.is-open .menu__item {
+    opacity: 0;
+    animation: slideInFromLeft 0.3s ease-out forwards;
+  }
+}

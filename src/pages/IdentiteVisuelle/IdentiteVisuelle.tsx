@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import Header from "../../layout/Header/Header";
 import Footer from "../../layout/Footer/Footer";
 import CTA from "../../components/CTA/CTA";

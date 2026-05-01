@@ -1,0 +1,77 @@
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 24px;
+  font-family: "Kiona", sans-serif;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.review-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review-card__star {
+  font-size: 18px;
+  color: #d0d0d0;
+
+  &--filled {
+    color: #c1a156;
+  }
+}
+
+.review-card__quote {
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  color: rgba(17, 84, 98, 0.1);
+  user-select: none;
+}
+
+.review-card__text {
+  font-size: 13px;
+  font-style: italic;
+  color: #444;
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.review-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e8e2d9;
+  color: #115462;
+  font-family: "ff-cocon-pro", sans-serif;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-card__name {
+  font-size: 13px;
+  font-family: "ff-cocon-pro", sans-serif;
+  color: #115462;
+}

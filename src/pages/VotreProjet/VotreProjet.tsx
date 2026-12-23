@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import Header from "../../layout/Header/Header";
 import Footer from "../../layout/Footer/Footer";
 import { useReveal } from "../../hooks/useReveal";
+import FileDrop from "./FileDrop";
 import "./VotreProjet.scss";
 
 const EMAIL = "AGENCERISEUPCOM@GMAIL.COM";
@@ -33,36 +34,7 @@ type FormValues = {
   projet: string;
 };
 
-type FormState = "idle" | "sent";
-
-function buildTextileMailBody(form: FormValues) {
-  return (
-    `Bonjour,\n\nJe souhaite faire une demande de devis pour mon projet.\n\n` +
-    `— Nom / Structure : ${form.nom}\n` +
-    `— Email de contact : ${form.email}\n` +
-    `— Numéro de téléphone : ${form.telephone}\n` +
-    `— Adresse de livraison : ${form.adresseLivraison}\n` +
-    `— Adresse de facturation (si différente) : ${form.adresseFacturation}\n` +
-    `— Type de personnalisation : ${form.typePersonnalisation}\n` +
-    `— Type de textile : ${form.typeTextile}\n` +
-    `— Quantité : ${form.quantite}\n` +
-    `— Nombre d'emplacements : ${form.nombreEmplacements}\n` +
-    `— Emplacement(s) souhaité(s) : ${form.emplacements}\n\n` +
-    `Détails complémentaires :\n${form.details}\n\n` +
-    `Cordialement,\n${form.nom}`
-  );
-}
-
-function buildSimpleMailBody(form: FormValues, serviceLabel: string) {
-  return (
-    `Bonjour,\n\nJe souhaite faire une demande pour : ${serviceLabel}.\n\n` +
-    `— Nom / Structure : ${form.nom}\n` +
-    `— Email de contact : ${form.email}\n` +
-    `— Numéro de téléphone : ${form.telephone}\n\n` +
-    `Mon projet :\n${form.projet}\n\n` +
-    `Cordialement,\n${form.nom}`
-  );
-}
+type FormState = "idle" | "sending" | "sent" | "error";
 
 export default function VotreProjet() {
   useReveal();
@@ -86,39 +58,41 @@ export default function VotreProjet() {
     projet: "",
   });
   const [status, setStatus] = useState<FormState>("idle");
-  const [copied, setCopied] = useState<null | "email" | "subject" | "body">(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
 
   const serviceLabel = SERVICES.find((s) => s.id === service)!.label;
-  const mailSubject = `Demande de devis — ${serviceLabel}`;
-  const mailBody = service === "textile" ? buildTextileMailBody(form) : buildSimpleMailBody(form, serviceLabel);
 
   function selectService(id: ServiceId) {
     setService(id);
-    setStatus("idle");
+    if (status !== "sending") setStatus("idle");
   }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  async function copyToClipboard(text: string, key: "email" | "subject" | "body") {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      window.setTimeout(() => setCopied(null), 2000);
-    } catch {
-      setCopied(null);
-    }
-  }
-
-  function handleSubmit(e: FormEvent) {
+  // Envoi au serveur (Cloudflare Pages Function functions/api/contact.ts → Resend)
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setStatus("sending");
+    setErrorMessage("");
 
-    const subject = encodeURIComponent(mailSubject);
-    const body = encodeURIComponent(mailBody);
+    // Champs affichés dans l'onglet courant (+ champ anti-robot), puis service et fichiers
+    const data = new FormData(e.currentTarget);
+    data.append("service", service);
+    files.forEach((file) => data.append("fichiers", file));
 
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setStatus("sent");
+    try {
+      const res = await fetch("/api/contact", { method: "POST", body: data });
+      const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !result.ok) throw new Error(result.error || "L'envoi a échoué.");
+      setStatus("sent");
+      setFiles([]);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "L'envoi a échoué.");
+      setStatus("error");
+    }
   }
 
   return (
@@ -194,57 +168,11 @@ export default function VotreProjet() {
 
           <form className="iv-form" onSubmit={handleSubmit}>
             {status === "sent" ? (
-              <div className="iv-form__success">
-                <p className="iv-form__success-title">Dernière étape !</p>
+              <div className="iv-form__success" role="status">
+                <p className="iv-form__success-title">Demande envoyée ✓</p>
                 <p className="iv-form__success-text">
-                  Votre client mail vient de s'ouvrir avec votre demande pré-remplie. Il ne vous reste plus qu'à envoyer
-                  le mail pour finaliser votre demande. Nous reviendrons vers vous sous 24 à 48 h.
+                  Merci, nous avons bien reçu votre demande. Nous reviendrons vers vous sous 24 à 48 h.
                 </p>
-
-                <div className="iv-form__fallback">
-                  <p className="iv-form__fallback-intro">
-                    Aucun client mail ne s'est ouvert ? Envoyez-nous simplement votre demande en copiant les
-                    informations ci-dessous.
-                  </p>
-
-                  <div className="iv-form__fallback-field">
-                    <span className="iv-form__fallback-label">Adresse email</span>
-                    <div className="iv-form__fallback-value">
-                      <span>{EMAIL}</span>
-                      <button type="button" className="iv-form__copy" onClick={() => copyToClipboard(EMAIL, "email")}>
-                        {copied === "email" ? "Copié ✓" : "Copier"}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="iv-form__fallback-field">
-                    <span className="iv-form__fallback-label">Objet</span>
-                    <div className="iv-form__fallback-value">
-                      <span>{mailSubject}</span>
-                      <button
-                        type="button"
-                        className="iv-form__copy"
-                        onClick={() => copyToClipboard(mailSubject, "subject")}
-                      >
-                        {copied === "subject" ? "Copié ✓" : "Copier"}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="iv-form__fallback-field">
-                    <div className="iv-form__fallback-value iv-form__fallback-value--head">
-                      <span className="iv-form__fallback-label">Message</span>
-                      <button
-                        type="button"
-                        className="iv-form__copy"
-                        onClick={() => copyToClipboard(mailBody, "body")}
-                      >
-                        {copied === "body" ? "Copié ✓" : "Copier le message"}
-                      </button>
-                    </div>
-                    <pre className="iv-form__fallback-body">{mailBody}</pre>
-                  </div>
-                </div>
               </div>
             ) : (
               <>
@@ -422,8 +350,29 @@ export default function VotreProjet() {
                 </>
                 )}
 
-                <button type="submit" className="iv-form__submit">
-                  Envoyer ma demande
+                <FileDrop
+                  id="fichiers"
+                  label={service === "consulting" ? "Vos documents" : "Fichiers logotypes"}
+                  files={files}
+                  onChange={setFiles}
+                  showLogoNote={service !== "consulting"}
+                />
+
+                {/* Anti-robot : champ invisible, laissé vide par les humains */}
+                <div className="vp-honeypot" aria-hidden="true">
+                  <label htmlFor="website">Ne pas remplir</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                {status === "error" && (
+                  <p className="vp-form-error" role="alert">
+                    {errorMessage} Vous pouvez réessayer ou nous écrire directement à{" "}
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                  </p>
+                )}
+
+                <button type="submit" className="iv-form__submit" disabled={status === "sending"}>
+                  {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
                 </button>
               </>
             )}

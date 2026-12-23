@@ -68,3 +68,12 @@
   &.reveal-block--delay-2 { transition-delay: 0.3s; }
   &.reveal-block--delay-3 { transition-delay: 0.45s; }
 }
+
+/* ─────────────────────────────────────────
+   Image hero — noir et blanc (opt-in)
+   Ajouter "service-hero__card--grayscale" sur .service-hero__card
+   pour désaturer l'image. Sans la classe : couleurs d'origine.
+───────────────────────────────────────── */
+.service-hero__card--grayscale img {
+  filter: grayscale(100%) brightness(0.85);
+}

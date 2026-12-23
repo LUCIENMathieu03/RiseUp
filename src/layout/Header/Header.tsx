@@ -68,12 +68,12 @@ export default function Header() {
             onAnimationEnd={() => setBouncing(false)}
           />
           <span className={`header_brandName ${scrolled ? "header_brandName--visible" : ""}`}>
-            Rise Up
+            Rise up Communication
           </span>
         </Link>
 
         <div className="header_desktopMenu">
-          <Menu closeMenu={closeMenu} />
+          <Menu closeMenu={closeMenu} compact />
         </div>
 
         <button

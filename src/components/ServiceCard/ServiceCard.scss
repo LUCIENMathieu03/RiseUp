@@ -56,16 +56,18 @@
   }
 }
 
-.service-card__watermark {
-  position: absolute;
-  bottom: 16px;
-  right: 24px;
-  font-family: "ff-cocon-pro", sans-serif;
-  font-size: 120px;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  user-select: none;
+/* ── Couleurs réelles (désactive la teinte bleu/or) ── */
+.service-card--true-colors .service-card__image {
+  background-color: transparent;
+
+  img {
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  &:hover img {
+    opacity: 1;
+  }
 }
 
 /* ── Content ── */
@@ -95,14 +97,6 @@
 .service-card--visible .service-card__content {
   opacity: 1;
   transform: translateY(0);
-}
-
-.service-card__number {
-  font-family: "ff-cocon-pro", sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.15em;
-  color: #c1a156;
-  margin-bottom: 10px;
 }
 
 .service-card__title {
@@ -162,10 +156,6 @@
     height: 220px;
   }
 
-  .service-card__watermark {
-    font-size: 80px;
-  }
-
   .service-card__content {
     flex: 1;
   }
@@ -208,20 +198,11 @@
     transform: translateX(0) !important;
   }
 
-  .service-card__watermark {
-    font-size: 72px;
-  }
-
   .service-card__content {
     order: 2;
     align-items: flex-start;
     text-align: left;
     width: 100%;
-  }
-
-  .service-card__number {
-    width: 100%;
-    text-align: center;
   }
 
   .service-card__title {

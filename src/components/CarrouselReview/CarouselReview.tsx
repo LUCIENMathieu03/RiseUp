@@ -19,7 +19,7 @@ const reviews = [
   },
   {
     stars: 5,
-    text: "Équipe réactive et professionnelle. Un vrai plaisir de travailler avec Rise Up !",
+    text: "Équipe réactive et professionnelle. Un vrai plaisir de travailler avec Rise up Communication !",
     name: "Jean Dupont",
   },
   {

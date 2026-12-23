@@ -7,11 +7,11 @@ type ServiceCardProps = {
   description: string;
   reverse: boolean;
   image: string;
-  index: number;
   href?: string;
+  trueColors?: boolean;
 };
 
-export default function ServiceCard({ title, description, reverse, image, index, href }: ServiceCardProps) {
+export default function ServiceCard({ title, description, reverse, image, href, trueColors = false }: ServiceCardProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -33,19 +33,15 @@ export default function ServiceCard({ title, description, reverse, image, index,
     return () => observer.disconnect();
   }, []);
 
-  const num = String(index).padStart(2, "0");
-
   return (
     <section
       ref={ref}
-      className={`service-card ${reverse ? "service-card--reverse" : ""} ${visible ? "service-card--visible" : ""}`}
+      className={`service-card ${reverse ? "service-card--reverse" : ""} ${visible ? "service-card--visible" : ""} ${trueColors ? "service-card--true-colors" : ""}`}
     >
       <div className="service-card__image">
         <img src={image} alt={title} />
-        <span className="service-card__watermark" aria-hidden="true">{num}</span>
       </div>
       <div className="service-card__content">
-        <span className="service-card__number">{num}</span>
         <h2 className="service-card__title">{title}</h2>
         <p className="service-card__text">{description}</p>
         {href ? (

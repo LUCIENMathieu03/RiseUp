@@ -42,7 +42,7 @@ export default function CommunityManagement() {
 
           <div className="service-hero__visual" aria-hidden="true">
             <div className="service-hero__card">
-              <img src="/images/community management.jpg" alt="" />
+              <img src="/images/community-management.jpg" alt="" />
             </div>
           </div>
         </div>

@@ -24,7 +24,7 @@ export default function Home() {
           title="Supports de communication"
           description="Rise up Communication conçoit vos supports imprimés sur mesure, pensés pour votre marque. Du flyer à la bâche, chaque création porte votre image avec précision."
           reverse={false}
-          image="/images/support de communication.jpg"
+          image="/images/support-de-communication.jpg"
           href="/support-communication"
           trueColors
         />
@@ -32,7 +32,7 @@ export default function Home() {
           title="Personnalisation textile"
           description="La personnalisation textile, c’est l’un des moyens les plus directs d’inscrire votre identité sur ce que vous portez. Rise up Communication propose trois techniques complémentaires, broderie, sérigraphie et DTF, pour répondre à chaque projet, chaque support et chaque exigence. Nous vous accompagnons du conseil à la réalisation, avec rigueur et précision."
           reverse={true}
-          image="/images/personalisation textile.jpg"
+          image="/images/personnalisation-textile.jpg"
           href="/broderie"
           trueColors
         />
@@ -40,7 +40,7 @@ export default function Home() {
           title="Community management"
           description="Être présent sur les réseaux sociaux ne suffit plus. Chez Rise up Communication, nous faisons du community management un prolongement stratégique de votre image de marque. Chaque publication, chaque mot, chaque rythme de diffusion doit faire sens. Nous construisons une cohérence."
           reverse={false}
-          image="/images/community management.jpg"
+          image="/images/community-management.jpg"
           href="/community-management"
           trueColors
         />
@@ -48,7 +48,7 @@ export default function Home() {
           title="Identité visuelle"
           description="L'identité visuelle est l’un des fondements visibles de toute stratégie de communication cohérente. Chez Rise up Communication, chaque visuel est conçu comme un prolongement direct de votre message, pensé pour structurer, incarner et amplifier ce que vous avez à dire."
           reverse={true}
-          image="/images/identité visuelle.jpg"
+          image="/images/identite-visuelle.jpg"
           href="/identite-visuelle"
           trueColors
         />

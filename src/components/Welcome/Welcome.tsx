@@ -64,7 +64,7 @@ export default function Welcome() {
           </p>
         </div>
         <div className="hero__visual">
-          <img className="logoRiseUp" src="/LogoRiseUp.svg" alt="Logo Rise up Communication" />
+          <img className="logoRiseUp" src="/logo-riseup.svg" alt="Logo Rise up Communication" />
         </div>
       </div>
     </section>

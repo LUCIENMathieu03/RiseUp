@@ -44,7 +44,7 @@ export default function PersonnalisationTextile() {
 
           <div className="service-hero__visual" aria-hidden="true">
             <div className="service-hero__card ">
-              <img src="/images/personalisation textile.jpg" alt="" />
+              <img src="/images/personnalisation-textile.jpg" alt="" />
             </div>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function PersonnalisationTextile() {
             <div className="pt-technique__media">
               <div className="pt-technique__video pt-technique__video--tall">
                 <video
-                  src="/images/videos/video broderie.mp4"
+                  src="/images/videos/video-broderie.mp4"
                   autoPlay
                   loop
                   muted

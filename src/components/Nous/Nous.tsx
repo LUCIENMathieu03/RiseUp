@@ -27,7 +27,7 @@ export default function Nous() {
     <div id="Nous" ref={ref} className={visible ? "nous--visible" : ""}>
       <div className="nous__inner">
         <div className="nous__image">
-          <img src="/images/qui somme nous.png" alt="Qui sommes-nous" />
+          <img src="/images/qui-sommes-nous.png" alt="Qui sommes-nous" />
         </div>
         <div className="nous__content">
           <p className="nous__label">À propos</p>

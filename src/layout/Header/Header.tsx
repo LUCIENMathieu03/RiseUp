@@ -63,7 +63,7 @@ export default function Header() {
         <Link to="/" onClick={handleMainLogoClick} className="header_logoLink">
           <img
             className={`header_logo ${bouncing ? "header_logo--bounce" : ""}`}
-            src="/LogoRiseUp.svg"
+            src="/logo-riseup.svg"
             alt="website logo"
             onAnimationEnd={() => setBouncing(false)}
           />

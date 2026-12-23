@@ -1,0 +1,19 @@
+IMAGES À FOURNIR — site Rise up Communication
+==============================================
+
+Déposez les images dans ce dossier (images/a-fournir/) en respectant
+EXACTEMENT les noms ci-dessous (minuscules, sans accent, sans espace).
+Tant qu'une image n'est pas présente, le site affiche un cadre « Image à insérer ».
+
+  Nom du fichier       Emplacement sur le site
+  ------------------   -----------------------------------------------
+  serigraphie.jpg      Page Personnalisation textile, partie Sérigraphie
+  dtf.jpg              Page Personnalisation textile, partie DTF
+
+Format conseillé : JPG (photo), 1600 px de large environ, moins de 500 Ko.
+Formats acceptés aussi : .jpeg, .png, .webp
+Les images sont recadrées automatiquement selon l'écran (presque carré sur
+ordinateur, plutôt paysage sur téléphone) : gardez le sujet principal au centre.
+
+Pour remplacer une image plus tard : déposez la nouvelle avec le même nom.
+(Le navigateur peut garder l'ancienne en cache quelques minutes.)

@@ -64,7 +64,17 @@
   line-height: 1.05;
   margin: 0 0 24px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 0.25em;
+}
+
+/* Au-delà de 1150px, assez de place latérale pour garder le titre sur une seule ligne */
+@media screen and (min-width: 1151px) {
+  .hero__title {
+    font-size: 46px;
+    white-space: nowrap;
+  }
 }
 
 .hero__title-line1 {
@@ -133,8 +143,10 @@
   }
 
   .hero__title {
-    font-size: 42px;
+    /* largeur dispo ≈ 100vw - 444px (padding 160 + gap 24 + logo 260) ; le titre fait ~11px de large par px de police */
+    font-size: clamp(26px, calc((100vw - 444px) / 11.5), 42px);
     margin: 0 0 16px;
+    white-space: nowrap;
   }
 
   .hero__subtitle {
@@ -187,9 +199,11 @@
   }
 
   .hero__title {
-    font-size: 34px;
+    font-size: clamp(18px, 6.2vw, 28px);
     margin: 0 0 16px;
     align-items: center;
+    justify-content: center;
+    white-space: nowrap;
   }
 
   .hero__subtitle {

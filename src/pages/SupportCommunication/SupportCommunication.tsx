@@ -20,37 +20,30 @@ export default function SupportCommunication() {
               <span aria-hidden="true">›</span>
               <span>Nos services</span>
               <span aria-hidden="true">›</span>
-              <span className="service-hero__breadcrumb-current">Support de communication</span>
+              <span className="service-hero__breadcrumb-current">Supports de communication</span>
             </nav>
 
-            <p className="service-hero__label">Nos expertises — 01</p>
+            <p className="service-hero__label">Nos expertises</p>
 
             <h1 className="service-hero__title">
-              <span className="service-hero__title-line1">Support de</span>
+              <span className="service-hero__title-line1">Supports de</span>
               <span className="service-hero__title-line2">communication</span>
             </h1>
 
             <p className="service-hero__description">
               Un support de communication efficace ne se résume pas à son format. Il véhicule une image, prolonge un
-              message, renforce une perception. Chez Rise Up Communication, nous créons des supports imprimés sur
+              message, renforce une perception. Chez Rise up Communication, nous créons des supports imprimés sur
               mesure, pensés pour refléter l'identité de votre marque avec clarté et cohérence.
             </p>
 
             <div className="service-hero__actions">
-              <CTA
-                label="Demander un devis"
-                subject="Demande de devis — Support de communication"
-                domain="la création de supports de communication (flyers, affiches, plaquettes...)"
-              />
-              <a href="#approche" className="service-hero__scroll-link">
-                En savoir plus <span aria-hidden="true">↓</span>
-              </a>
+              <CTA label="Demander un devis" to="/votre-projet?service=support-communication" />
             </div>
           </div>
 
           <div className="service-hero__visual" aria-hidden="true">
             <div className="service-hero__card">
-              <img src="/images/support de communication.png" alt="" />
+              <img src="/images/support de communication.jpg" alt="" />
             </div>
           </div>
         </div>
@@ -84,12 +77,11 @@ export default function SupportCommunication() {
 
             <p className="service-approche__text">
               C'est pourquoi notre approche repose sur l'écoute, la direction artistique et le choix des bons matériaux.
-              Nous ne parlons pas uniquement de papier, mais d'impact réel.
             </p>
             <p className="service-approche__text">
               Du conseil stratégique à la création graphique, en passant par la production, chaque étape est accompagnée
-              avec exigence. Nos supports imprimés ne sont pas standardisés. Ils sont adaptés à vos usages, à vos
-              contraintes et à l'expérience que vous souhaitez offrir.
+              avec exigence. Nos supports imprimés sont adaptés à vos usages, à vos contraintes et à l'expérience que
+              vous souhaitez offrir.
             </p>
             <p className="service-approche__text">
               Créer des supports de communication, c'est rendre vos messages visibles, tangibles, mémorables. C'est
@@ -107,11 +99,7 @@ export default function SupportCommunication() {
           <span className="service-cta__title-line2">cohérents et durables&nbsp;?</span>
         </h2>
         <p className="service-cta__text">Nous vous accompagnons à chaque étape, de l'idée au rendu final.</p>
-        <CTA
-          label="Demander un devis"
-          subject="Demande de devis — Support de communication"
-          domain="la création de supports de communication (flyers, affiches, plaquettes...)"
-        />
+        <CTA label="Demander un devis" to="/votre-projet?service=support-communication" />
       </section>
 
       <Footer />

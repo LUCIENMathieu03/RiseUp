@@ -30,6 +30,27 @@
   }
 }
 
+/* Menu desktop compact, inspiré d'Apple : retirer `compact` sur <Menu> dans Header.tsx pour revenir à l'ancien rendu */
+@media screen and (min-width: 1151px) {
+  .menu--compact {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+
+    & li:not(:last-child) {
+      margin-right: 32px;
+    }
+
+    a {
+      padding-bottom: 3px;
+    }
+
+    a:hover,
+    a.active {
+      border-bottom-width: 1px;
+    }
+  }
+}
+
 @media screen and (max-width: 1150px) and (min-width: 769px) {
   .menu {
     font-size: 12px;

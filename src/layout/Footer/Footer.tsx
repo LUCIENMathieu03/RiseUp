@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.scss";
 
 const SOCIAL_LINKS = {
@@ -13,36 +14,33 @@ export default function Footer() {
         {/* Bloc 1 — Logo + titre + texte */}
         <div className="footer__brand">
           <div className="footer__brand-top">
-            <img className="footer__logo" src="/LogoRiseUp.svg" alt="Logo Rise Up" />
-            <span className="footer__brand-name">Rise Up</span>
+            <img className="footer__logo" src="/LogoRiseUp.svg" alt="Logo Rise up Communication" />
+            <span className="footer__brand-name">Rise up Communication</span>
           </div>
           <p className="footer__brand-text">
-            Clarté, cohérence, fiabilité. Nous accompagnons vos projets dans toutes leurs dimensions, avec méthode et
-            exigence.
+            Clarté, cohérence, fiabilité, <br></br>Nous accompagnons vos projets dans toutes leurs dimensions, avec
+            méthode et exigence.
           </p>
         </div>
 
         {/* Bloc 2 — Liens */}
         <div className="footer__links">
-          <h4 className="footer__heading">Liens</h4>
+          {/* <h4 className="footer__heading">Liens</h4> */}
           <ul>
             <li>
-              <a href="#">Support de communication</a>
+              <Link to="/support-communication">Support de communication</Link>
             </li>
             <li>
-              <a href="#">Personnalisation de textile</a>
+              <Link to="/broderie">Personnalisation de textile</Link>
             </li>
             <li>
-              <a href="#">Community management</a>
+              <Link to="/community-management">Community management</Link>
             </li>
             <li>
-              <a href="#">Identité visuelle</a>
+              <Link to="/identite-visuelle">Identité visuelle</Link>
             </li>
             <li>
-              <a href="#">Consulting</a>
-            </li>
-            <li>
-              <a href="#Nous">Qui somme nous ?</a>
+              <Link to="/consulting">Consulting</Link>
             </li>
           </ul>
         </div>
@@ -56,7 +54,9 @@ export default function Footer() {
           >
             AGENCERISEUPCOM@GMAIL.COM
           </a>
-          <p className="footer__address"> Tel: 06 45 24 46 19</p>
+          <p className="footer__address">
+            Tel: <a className="footer__phone" href="tel:+33645244619">+33 6 45 24 46 19</a>
+          </p>
           <div className="footer__socials">
             {/* Instagram */}
             <a href={SOCIAL_LINKS.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
@@ -92,7 +92,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <span>® Powered by RiseUp</span>
+        <span>® Powered by Rise up Communication</span>
       </div>
     </footer>
   );

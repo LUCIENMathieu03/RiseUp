@@ -6,6 +6,7 @@ import PersonnalisationTextile from "./pages/PersonnalisationTextile/Personnalis
 import CommunityManagement from "./pages/CommunityManagement/CommunityManagement";
 import IdentiteVisuelle from "./pages/IdentiteVisuelle/IdentiteVisuelle";
 import Consulting from "./pages/Consulting/Consulting";
+import VotreProjet from "./pages/VotreProjet/VotreProjet";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/community-management" element={<CommunityManagement />} />
         <Route path="/identite-visuelle" element={<IdentiteVisuelle />} />
         <Route path="/consulting" element={<Consulting />} />
+        <Route path="/votre-projet" element={<VotreProjet />} />
       </Routes>
     </>
   );

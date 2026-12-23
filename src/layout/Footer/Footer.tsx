@@ -14,7 +14,7 @@ export default function Footer() {
         {/* Bloc 1 — Logo + titre + texte */}
         <div className="footer__brand">
           <div className="footer__brand-top">
-            <img className="footer__logo" src="/LogoRiseUp.svg" alt="Logo Rise up Communication" />
+            <img className="footer__logo" src="/logo-riseup.svg" alt="Logo Rise up Communication" />
             <span className="footer__brand-name">Rise up Communication</span>
           </div>
           <p className="footer__brand-text">

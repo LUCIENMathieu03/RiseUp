@@ -43,7 +43,7 @@ export default function IdentiteVisuelle() {
 
           <div className="service-hero__visual" aria-hidden="true">
             <div className="service-hero__card">
-              <img src="/images/identité visuelle.jpg" alt="" />
+              <img src="/images/identite-visuelle.jpg" alt="" />
             </div>
           </div>
         </div>

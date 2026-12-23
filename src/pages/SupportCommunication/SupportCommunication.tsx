@@ -43,7 +43,7 @@ export default function SupportCommunication() {
 
           <div className="service-hero__visual" aria-hidden="true">
             <div className="service-hero__card">
-              <img src="/images/support de communication.jpg" alt="" />
+              <img src="/images/support-de-communication.jpg" alt="" />
             </div>
           </div>
         </div>

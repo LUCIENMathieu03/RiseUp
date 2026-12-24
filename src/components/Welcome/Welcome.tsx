@@ -41,9 +41,36 @@ export default function Welcome() {
       }
     };
 
-    window.addEventListener("scroll", requestTick, { passive: true });
+    // Parallaxe sur ordinateur uniquement : sur mobile/tactile (iPhone…), le scroll natif devance le JS
+    // et l'effet saccade → titre figé
+    const desktop = window.matchMedia("(min-width: 769px) and (hover: hover)");
 
-    return () => window.removeEventListener("scroll", requestTick);
+    const resetStyles = () => {
+      [titleRef.current, subtitleRef.current, textRef.current].forEach((el) => {
+        if (el) {
+          el.style.transform = "";
+          el.style.opacity = "";
+        }
+      });
+    };
+
+    const applyMode = () => {
+      window.removeEventListener("scroll", requestTick);
+      if (desktop.matches) {
+        window.addEventListener("scroll", requestTick, { passive: true });
+        updateScroll();
+      } else {
+        resetStyles();
+      }
+    };
+
+    applyMode();
+    desktop.addEventListener("change", applyMode);
+
+    return () => {
+      window.removeEventListener("scroll", requestTick);
+      desktop.removeEventListener("change", applyMode);
+    };
   }, []);
 
   return (

@@ -7,17 +7,21 @@ type Client = {
 };
 
 const clients: Client[] = [
+  { name: "Brigade des Sapeurs-Pompiers de Paris", logo: "/logos/bspp.svg" },
   { name: "Jeff de Bruges", logo: "/logos/jeff-de-bruges.svg" },
-  { name: "Brigade des Sapeurs-Pompiers de Paris", logo: "/logos/bspp.png" },
-  { name: "Smurfit Westrock", logo: "/logos/smurfit-westrock.png" },
-  { name: "Vitrafix", logo: "/logos/vitrafix.webp" },
-  { name: "C2D Bâtiment", logo: "/logos/c2d-batiment.png" },
-  { name: "Cofralock", logo: "/logos/cofralock.svg" },
-  { name: "E.B.A", logo: "/logos/eba.webp" },
-  { name: "Acmeb13", logo: "/logos/acmeb13.jpg" },
+  { name: "Smurfit Westrock", logo: "/logos/smurfit-westrock.svg" },
+  { name: "Narratiiv", logo: "/logos/narratiiv.svg" },
+  { name: "Le Point Rose", logo: "/logos/le-point-rose.svg" },
+  { name: "Vitrafix", logo: "/logos/vitrafix.svg" },
+  { name: "Cofralock", logo: "/logos/cofraloc.svg" },
+  { name: "E.B.A", logo: "/logos/eba.svg" },
+  { name: "Acmeb13", logo: "/logos/acmeb13.svg" },
+  { name: "DT Construction", logo: "/logos/dt-construction.svg" },
+  { name: "G-Auto", logo: "/logos/g-auto.svg" },
+  { name: "Heisen Motorsport", logo: "/logos/heisen-motorsport.svg" },
+  { name: "Théo Académie Trading", logo: "/logos/theo-academie-trading.svg" },
+  { name: "C2D Bâtiment", logo: "/logos/c2d-batiment.jpg" },
   { name: "Académie de Boxe Française Salon de Provence", logo: "/logos/academie-boxe.jpg" },
-  { name: "Le Point Rose", logo: "/logos/le-point-rose.jpg" },
-  { name: "DT Construction", logo: "/logos/dt-construction.png" },
 ];
 
 // Triple pour garantir une boucle infinie sans saut visible

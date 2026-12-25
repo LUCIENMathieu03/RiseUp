@@ -43,8 +43,8 @@ const COMMON_FIELDS: [string, string][] = [
 const TEXTILE_FIELDS: [string, string][] = [
   ...COMMON_FIELDS,
   ["quantite", "Quantité"],
-  ["adresseLivraison", "Adresse de livraison"],
-  ["adresseFacturation", "Adresse de facturation (si différente)"],
+  ["adresseFacturation", "Adresse de facturation"],
+  ["adresseLivraison", "Adresse de livraison (si différente)"],
   ["typePersonnalisation", "Type de personnalisation"],
   ["typeTextile", "Type de textile"],
   ["nombreEmplacements", "Nombre d'emplacements"],

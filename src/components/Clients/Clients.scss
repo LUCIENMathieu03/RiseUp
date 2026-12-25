@@ -61,8 +61,8 @@
 
 .clients__logo {
   width: 100%;
-  max-width: 130px;
-  max-height: 60px;
+  max-width: 145px;
+  max-height: 64px;
   object-fit: contain;
   opacity: 0.85;
   transition: opacity 0.2s ease;
@@ -146,6 +146,11 @@
   .clients__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 16px;
+  }
+
+  .clients__item .clients__logo {
+    max-width: 110px;
+    max-height: 50px;
   }
 
   .clients__ticker-item {

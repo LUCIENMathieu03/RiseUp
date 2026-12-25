@@ -256,25 +256,25 @@ export default function VotreProjet() {
                 ) : (
                 <>
                 <div className="iv-form__field">
-                  <label htmlFor="adresseLivraison">Adresse de livraison</label>
+                  <label htmlFor="adresseFacturation">Adresse de facturation</label>
                   <textarea
-                    id="adresseLivraison"
-                    name="adresseLivraison"
+                    id="adresseFacturation"
+                    name="adresseFacturation"
                     rows={2}
                     placeholder="N°, rue, code postal, ville"
-                    value={form.adresseLivraison}
+                    value={form.adresseFacturation}
                     onChange={handleChange}
                   />
                 </div>
 
                 <div className="iv-form__field">
-                  <label htmlFor="adresseFacturation">Adresse de facturation (si différente)</label>
+                  <label htmlFor="adresseLivraison">Adresse de livraison (si différente)</label>
                   <textarea
-                    id="adresseFacturation"
-                    name="adresseFacturation"
+                    id="adresseLivraison"
+                    name="adresseLivraison"
                     rows={2}
-                    placeholder="À remplir uniquement si différente de l'adresse de livraison"
-                    value={form.adresseFacturation}
+                    placeholder="À remplir uniquement si différente de l'adresse de facturation"
+                    value={form.adresseLivraison}
                     onChange={handleChange}
                   />
                 </div>
@@ -295,7 +295,6 @@ export default function VotreProjet() {
                       <option value="Broderie">Broderie</option>
                       <option value="DTF">DTF</option>
                       <option value="Sérigraphie">Sérigraphie</option>
-                      <option value="Autre">Autre</option>
                     </select>
                   </div>
                   <div className="iv-form__field">
